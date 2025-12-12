@@ -1,0 +1,107 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[section]{placeins}
+
+\title{Languages and Paradigms FinalWork\\[1ex]
+    \large Activation Record Visualization}
+\author{Nora Humfeld}
+\date{December 11, 2025}
+
+\begin{document}
+
+\maketitle
+\tableofcontents
+
+\begin{abstract}
+    Languages and Paradigms Final Report. We will create diagrams of simulated activation record from sample code. We will show examples with both recursive and non-recursive functions. This program is focused on the display of pre-determined information, and does not parse the programs for the AR variables. 
+\end{abstract}
+
+\section{Main.py}
+
+Our main code file, titled 'ActivationRecord.py' focuses on storing the information and then executing our draw functions.
+
+I decided to create each instance of an Activation Record class object in main, with a constructor that sent each of the six variables as well as a 'counter' that indicated which AR it was for that specific program. I then stored all the AR objects for one sample program in an array.
+
+\begin{figure}[htb]
+\begin{center}
+\includegraphics[width=.7\textwidth]{Main1.png}
+\end{center}
+\caption{Code excerpt of AR object initialization}
+\end{figure}
+
+
+Then, I made a big array that determines what order everything will be animated in. It includes what type of data it is (code or AR) so the display knows which type of drawing to perform.
+
+\begin{figure}[htb]
+\begin{center}
+\includegraphics[width=.7\textwidth]{Main2.png}
+\end{center}
+\caption{Code excerpt of slide array initialization}
+\end{figure}
+
+\subsection{Pygames}
+
+The biggest learning curve of this project was learning how to use Pygames. I had to look up some tutorials, but I like the intuitive nature of event driven ability. 
+
+I decided to make my animation increment with every click. I also had to learn how to implement the 'while running' and clock tick logic to make the pygame screen generate properly.
+
+After all of the logic statements, we have a very easy call to our AR class draw functions, and this loop then repeats for every animation 'slide'.
+
+\begin{figure}[htb]
+\begin{center}
+\includegraphics[width=.7\textwidth]{Main3.png}
+\end{center}
+\caption{Code excerpt of Pygame setup code}
+\end{figure}
+
+\section{Visualize.py}
+
+This secondary file does a lot of the heavy lifting for our animation. It contains the AR class definition, as well as the draw and animate functions. It also stores the example code snippets that we want to display on the left side of the screen. This code becomes a lot more generalized if you don't display the code, because then you only need to change the variables passed to the constructors in main.py.
+
+I then learned how to draw basic rectangles and print text. I made my animations look similar to our class slides. I set the positioning to be proportional to the screen height and width.
+
+\begin{figure}[htb]
+\begin{center}
+\includegraphics[width=.7\textwidth]{visualize1.png}
+\end{center}
+\caption{Code excerpt of Pygame rectangle setup}
+\end{figure}
+
+The AR constructor takes the parameters, and also sets the base x and y coordinates, as well as height and width. For the animation, it also sets a 'target y' coordinate that it will use to slide vertically in one direction.
+
+I manually coded the rectangles for each of the 6 variables of the AR so I could customize the labeling. These sub-rectangles count how many previous boxes to determine their x and y offsets from the header.
+
+\begin{figure}[htb]
+\begin{center}
+\includegraphics[width=.7\textwidth]{visualize2.png}
+\end{center}
+\caption{Code excerpt of Pygame sub-rectangle setup}
+\end{figure}
+
+\section{Program Examples}
+
+\subsection{Program 1}
+
+\begin{figure}[htb]
+\begin{center}
+\includegraphics[width=.7\textwidth]{Program11.png}
+\end{center}
+\end{figure}
+
+\subsection{Program 2}
+
+\begin{figure}[htb]
+\begin{center}
+\includegraphics[width=.7\textwidth]{Program21.png}
+\end{center}
+\end{figure}
+
+\subsection{Program 3}
+
+\begin{figure}[htb]
+\begin{center}
+\includegraphics[width=.7\textwidth]{Program31.png}
+\end{center}
+\end{figure}
+
+\end{document}
